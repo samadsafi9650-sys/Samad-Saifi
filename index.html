@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Number Tracker - Find Location & Carrier Info</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">📱 MobileTracker</h1>
+            <p class="tagline">Track mobile numbers and get carrier information</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <h2>Enter Mobile Number</h2>
+                    <form class="search-form" id="searchForm">
+                        <div class="input-group">
+                            <select class="country-select" id="countryCode">
+                                <option value="+1">🇺🇸 +1 (USA)</option>
+                                <option value="+44">🇬🇧 +44 (UK)</option>
+                                <option value="+91">🇮🇳 +91 (India)</option>
+                                <option value="+33">🇫🇷 +33 (France)</option>
+                                <option value="+49">🇩🇪 +49 (Germany)</option>
+                                <option value="+86">🇨🇳 +86 (China)</option>
+                                <option value="+81">🇯🇵 +81 (Japan)</option>
+                                <option value="+7">🇷🇺 +7 (Russia)</option>
+                                <option value="+55">🇧🇷 +55 (Brazil)</option>
+                                <option value="+61">🇦🇺 +61 (Australia)</option>
+                            </select>
+                            <input 
+                                type="tel" 
+                                class="phone-input" 
+                                id="phoneNumber" 
+                                placeholder="Enter mobile number"
+                                maxlength="15"
+                                required
+                            >
+                        </div>
+                        <button type="submit" class="search-btn" id="searchBtn">
+                            <span class="btn-text">Track Number</span>
+                            <span class="btn-loader" style="display: none;">🔍 Tracking...</span>
+                        </button>
+                    </form>
+                    <div class="error-message" id="errorMessage" style="display: none;"></div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-container">
+                    <h3>📋 Tracking Results</h3>
+                    <div class="result-card" id="resultCard">
+                        <!-- Results will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <h3>🚀 Features</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🌍</div>
+                        <h4>Location Tracking</h4>
+                        <p>Get approximate location information based on the mobile number</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📡</div>
+                        <h4>Carrier Information</h4>
+                        <p>Identify the network operator and carrier details</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h4>Number Validation</h4>
+                        <p>Verify if the mobile number is valid and active</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h4>Instant Results</h4>
+                        <p>Get tracking information in seconds with our fast API</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="history-section">
+                <h3>📊 Recent Searches</h3>
+                <div class="history-container" id="historyContainer">
+                    <p class="no-history">No recent searches found</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 MobileTracker. For educational and demonstration purposes only.</p>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Disclaimer Modal -->
+        <div class="modal" id="disclaimerModal">
+            <div class="modal-content">
+                <span class="close" id="closeModal">&times;</span>
+                <h3>⚠️ Important Disclaimer</h3>
+                <div class="disclaimer-text">
+                    <p><strong>This is a demonstration website for educational purposes only.</strong></p>
+                    <ul>
+                        <li>No actual mobile number tracking is performed</li>
+                        <li>All results shown are simulated demo data</li>
+                        <li>This tool should not be used for illegal activities</li>
+                        <li>Always respect privacy and obtain proper consent</li>
+                        <li>Real tracking requires proper authorization and legal compliance</li>
+                    </ul>
+                    <p>By using this demo, you acknowledge that this is for educational purposes only.</p>
+                </div>
+                <button class="modal-btn" id="acceptDisclaimer">I Understand</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
